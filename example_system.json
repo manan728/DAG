@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "id": "db",
+      "name": "Database",
+      "type": "database",
+      "endpoint": "http://localhost:5432/health",
+      "dependencies": []
+    },
+    {
+      "id": "cache",
+      "name": "Cache Service",
+      "type": "cache",
+      "endpoint": "http://localhost:6379/health",
+      "dependencies": []
+    },
+    {
+      "id": "api",
+      "name": "API Gateway",
+      "type": "service",
+      "endpoint": "http://localhost:8000/health",
+      "dependencies": ["db", "cache"]
+    },
+    {
+      "id": "auth",
+      "name": "Auth Service",
+      "type": "service",
+      "endpoint": "http://localhost:8001/health",
+      "dependencies": ["db"]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "type": "application",
+      "endpoint": "http://localhost:3000/health",
+      "dependencies": ["api", "auth"]
+    }
+  ]
+}
+
